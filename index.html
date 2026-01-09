@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Checker</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #e3f2fd;
+text-align: center;
+padding-top: 50px;
+}
+
+.box {
+background: white;
+width: 300px;
+margin: auto;
+padding: 20px;
+border-radius: 10px;
+}
+
+input {
+padding: 8px;
+width: 80%;
+margin-bottom: 10px;
+}
+
+button {
+padding: 8px 15px;
+background-color: #2196f3;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+button:hover {
+background-color: #1976d2;
+}
+
+#result {
+margin-top: 15px;
+font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Weather Checker</h2>
+
+<input type="number" id="temp" placeholder="Enter temperature (°C)">
+<br>
+<button onclick="checkWeather()">Check</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function checkWeather() {
+var temp = document.getElementById("temp").value;
+var result = document.getElementById("result");
+
+if (temp === "") {
+result.innerHTML = "Please enter temperature";
+return;
+}
+
+if (temp < 15) {
+result.innerHTML = "❄️ It's Cold Weather";
+} else if (temp < 30) {
+result.innerHTML = "🌤️ Pleasant Weather";
+} else {
+result.innerHTML = "🔥 It's Hot Weather";
+}
+}
+</script>
+
+</body>
+</html>
